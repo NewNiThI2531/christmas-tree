@@ -2688,12 +2688,12 @@ export class WinterTreeScene {
     };
 
     // Natural multi-tone botanical fir pigments (softened classic conifer green, zero muddy/dark crush)
-    const darkVoid = shadeColor(pal.treeDark, -0.08, 0.04);
-    const coolSpruce = mixColor(pal.treeDark, pal.treeMid, 0.22);
+    const darkVoid = shadeColor(pal.treeDark, -0.05, 0.04);
+    const coolSpruce = mixColor(pal.treeDark, pal.treeMid, 0.3);
     const warmFir = pal.treeMid;
     const sunlitTip = pal.isLight
-      ? mixColor(pal.treeLight, '#9ec4a3', 0.25)
-      : mixColor(pal.treeLight, '#76ab90', 0.2);
+      ? mixColor(pal.treeLight, '#a8cca9', 0.24)
+      : mixColor(pal.treeLight, '#7db296', 0.2);
 
     const drawShootNeedles = (
       sx: number,
@@ -2730,7 +2730,7 @@ export class WinterTreeScene {
 
       // Sub-pass 2: Subtle woody cinnamon-brown branchlet core peeking between needles
       if (showTwig && depthLayer !== 'back') {
-        octx.strokeStyle = layerLit > 0.5 ? '#66432a' : '#3a2416';
+        octx.strokeStyle = layerLit > 0.45 ? '#75543c' : '#5c402c';
         octx.lineWidth = Math.max(1.0, shootLen * 0.048);
         octx.beginPath();
         octx.moveTo(sx, sy);
@@ -2768,8 +2768,8 @@ export class WinterTreeScene {
       octx.stroke();
 
       // Sub-pass 4: Warm sunlit upper-edge needle highlights (on front & sunlit mid sprays)
-      if (depthLayer !== 'back' && layerLit > 0.34) {
-        const hlAlpha = clamp01((layerLit - 0.3) * 0.58);
+      if (depthLayer !== 'back' && layerLit > 0.22) {
+        const hlAlpha = clamp01((layerLit - 0.18) * 0.55);
         octx.strokeStyle = mixColor(pal.treeLight, sunlitTip, layerLit, hlAlpha);
         octx.lineWidth = 0.95;
         octx.beginPath();
@@ -2794,7 +2794,7 @@ export class WinterTreeScene {
 
     // Main branchlet woody spine (visible near inner bough)
     if (depthLayer !== 'back') {
-      octx.strokeStyle = lit > 0.5 ? '#5c3c26' : '#321f12';
+      octx.strokeStyle = lit > 0.45 ? '#73513a' : '#583d2a';
       octx.lineWidth = Math.max(1.6, len * 0.045);
       octx.beginPath();
       octx.moveTo(startX, startY);
@@ -2936,9 +2936,9 @@ export class WinterTreeScene {
       if (i >= 2) {
         const innerTrunkW = Math.max(4, treeWidth * 0.068 * (0.3 + t * 0.72));
         const itGrad = octx.createLinearGradient(cx - innerTrunkW / 2, 0, cx + innerTrunkW / 2, 0);
-        itGrad.addColorStop(0, '#5a3d2a');
-        itGrad.addColorStop(0.5, '#382518');
-        itGrad.addColorStop(1, '#23160d');
+        itGrad.addColorStop(0, '#735139');
+        itGrad.addColorStop(0.5, '#593d2a');
+        itGrad.addColorStop(1, '#442e1f');
         octx.fillStyle = itGrad;
         octx.fillRect(cx - innerTrunkW / 2, topY + h * 0.1, innerTrunkW, h * 0.72);
       }
