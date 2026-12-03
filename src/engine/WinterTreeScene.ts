@@ -778,7 +778,7 @@ export class WinterTreeScene {
     bctx.scale(this.dpr, this.dpr);
 
     const { baseY, mobile } = this.treeMetrics();
-    const groundY = mobile ? Math.min(this.height * 0.83, baseY - 12) : this.height * 0.82;
+    const groundY = mobile ? Math.min(this.height * 0.66, baseY - 40) : this.height * 0.82;
 
     // 1. Theme-aware Atmospheric Sky Gradient
     const sky = bctx.createLinearGradient(0, 0, 0, groundY + 30);
@@ -852,14 +852,22 @@ export class WinterTreeScene {
     bctx.arc(sx, sy, 21, 0, Math.PI * 2);
     bctx.fill();
 
-    // 3. Misty Snow-Capped Alpine Mountains (low saddle behind hero tree at cx=0.67w)
-    const farPeaks = [
-      { fx: 0.08, peakH: 0.25, baseW: 0.34, ridgeSkew: -0.06 },
-      { fx: 0.26, peakH: 0.31, baseW: 0.38, ridgeSkew: 0.05 },
-      { fx: 0.45, peakH: 0.22, baseW: 0.32, ridgeSkew: -0.04 },
-      { fx: 0.64, peakH: 0.14, baseW: 0.3, ridgeSkew: 0.03 },
-      { fx: 0.88, peakH: 0.27, baseW: 0.36, ridgeSkew: -0.05 },
-    ];
+    // 3. Misty Snow-Capped Alpine Mountains (low saddle behind hero tree)
+    const farPeaks = mobile
+      ? [
+          { fx: 0.14, peakH: 0.27, baseW: 0.42, ridgeSkew: -0.05 },
+          { fx: 0.34, peakH: 0.2, baseW: 0.36, ridgeSkew: 0.04 },
+          { fx: 0.5, peakH: 0.12, baseW: 0.34, ridgeSkew: -0.02 },
+          { fx: 0.72, peakH: 0.21, baseW: 0.36, ridgeSkew: 0.04 },
+          { fx: 0.9, peakH: 0.26, baseW: 0.42, ridgeSkew: -0.05 },
+        ]
+      : [
+          { fx: 0.08, peakH: 0.25, baseW: 0.34, ridgeSkew: -0.06 },
+          { fx: 0.26, peakH: 0.31, baseW: 0.38, ridgeSkew: 0.05 },
+          { fx: 0.45, peakH: 0.22, baseW: 0.32, ridgeSkew: -0.04 },
+          { fx: 0.64, peakH: 0.14, baseW: 0.3, ridgeSkew: 0.03 },
+          { fx: 0.88, peakH: 0.27, baseW: 0.36, ridgeSkew: -0.05 },
+        ];
 
     for (const pk of farPeaks) {
       const px = this.width * pk.fx;
@@ -973,8 +981,8 @@ export class WinterTreeScene {
           pg.addColorStop(0, pal.isLight ? '#8eb1c2' : '#2e4566');
           pg.addColorStop(1, pal.isLight ? '#6c8fa3' : '#1b2b45');
         } else {
-          pg.addColorStop(0, pal.isLight ? '#3c7c5e' : '#255248');
-          pg.addColorStop(1, pal.isLight ? '#184433' : '#102a26');
+          pg.addColorStop(0, pal.isLight ? '#4f796c' : '#255248');
+          pg.addColorStop(1, pal.isLight ? '#2c5247' : '#102a26');
         }
         bctx.fillStyle = pg;
         bctx.beginPath();
@@ -1269,10 +1277,10 @@ export class WinterTreeScene {
       drawMiniPine(this.width * 0.835, groundY + 11, 36, 'mid');
       drawMiniPine(this.width * 0.945, groundY + 8, 48, 'mid');
     } else {
-      drawCottage(this.width * 0.14, groundY + 16, 0.68, '#ead8c0', '#c9543a', 0);
-      drawCottage(this.width * 0.86, groundY + 12, 0.64, '#dac7af', '#245c45', 1);
-      drawMiniPine(this.width * 0.05, groundY + 18, 32, 'mid');
-      drawMiniPine(this.width * 0.94, groundY + 14, 32, 'mid');
+      drawCottage(this.width * 0.13, groundY + 6, 0.66, '#ead8c0', '#c9543a', 0);
+      drawCottage(this.width * 0.87, groundY + 3, 0.62, '#dac7af', '#245c45', 1);
+      drawMiniPine(this.width * 0.04, groundY + 10, 30, 'mid');
+      drawMiniPine(this.width * 0.95, groundY + 7, 30, 'mid');
     }
 
     // Populate zero-GC chimney smoke puff pool from recorded chimneys
@@ -1294,21 +1302,38 @@ export class WinterTreeScene {
     }
 
     // 6. Foreground Snow Field + Cool Horizon Trough + Sunlit Snow Sparkles
-    const floorGrad = bctx.createLinearGradient(0, groundY, 0, this.height);
+    const floorEndY = mobile ? Math.min(this.height, baseY + 95) : this.height;
+    const floorGrad = bctx.createLinearGradient(0, groundY, 0, floorEndY);
     floorGrad.addColorStop(0, pal.snowFloorTop);
     floorGrad.addColorStop(0.45, pal.snowFloorMid);
     floorGrad.addColorStop(1, pal.snowFloorBot);
     bctx.fillStyle = floorGrad;
+    const traceForegroundHorizon = () => {
+      if (mobile) {
+        bctx.moveTo(0, groundY + 20);
+        bctx.bezierCurveTo(
+          this.width * 0.28,
+          groundY + 26,
+          this.width * 0.72,
+          groundY + 24,
+          this.width,
+          groundY + 18,
+        );
+      } else {
+        bctx.moveTo(0, groundY + 26);
+        bctx.bezierCurveTo(
+          this.width * 0.3,
+          groundY - 10,
+          this.width * 0.68,
+          groundY + 34,
+          this.width,
+          groundY + 6,
+        );
+      }
+    };
+
     bctx.beginPath();
-    bctx.moveTo(0, groundY + 26);
-    bctx.bezierCurveTo(
-      this.width * 0.3,
-      groundY - 10,
-      this.width * 0.68,
-      groundY + 34,
-      this.width,
-      groundY + 6,
-    );
+    traceForegroundHorizon();
     bctx.lineTo(this.width, this.height);
     bctx.lineTo(0, this.height);
     bctx.closePath();
@@ -1318,15 +1343,7 @@ export class WinterTreeScene {
     bctx.strokeStyle = pal.isLight ? 'rgba(255, 255, 255, 0.82)' : 'rgba(220, 236, 255, 0.35)';
     bctx.lineWidth = 2;
     bctx.beginPath();
-    bctx.moveTo(0, groundY + 26);
-    bctx.bezierCurveTo(
-      this.width * 0.3,
-      groundY - 10,
-      this.width * 0.68,
-      groundY + 34,
-      this.width,
-      groundY + 6,
-    );
+    traceForegroundHorizon();
     bctx.stroke();
 
     // Tiny sunlit diamond snow sparkles on foreground snow
@@ -1385,11 +1402,15 @@ export class WinterTreeScene {
 
   private treeMetrics(): TreeMetrics {
     const mobile = this.width < 900;
+    const compactPhone = this.width < 640;
+    const dockClearance = compactPhone ? 242 : 268;
+    const topClearance = compactPhone ? 88 : 114;
+
     const baseY = mobile
-      ? Math.max(this.height * 0.39, Math.min(this.height * 0.55, this.height - 365))
+      ? Math.max(this.height * 0.53, Math.min(this.height * 0.66, this.height - dockClearance))
       : this.height * 0.84;
     const treeHeight = mobile
-      ? Math.max(155, Math.min(baseY - 96, this.width * 0.75, 340))
+      ? Math.max(200, Math.min(baseY - topClearance, this.width * 0.92, compactPhone ? 395 : 480))
       : Math.min(this.height * 0.7, 595);
     const treeWidth = treeHeight * 0.68;
     return {
@@ -1802,7 +1823,8 @@ export class WinterTreeScene {
       return;
     }
 
-    if (y < this.height * 0.72) {
+    const { baseY, mobile } = this.treeMetrics();
+    if (y < (mobile ? baseY + 12 : this.height * 0.72)) {
       this.launchFirework(x, y);
       this.callbacks.onSkyFirework?.();
     } else {
@@ -1945,7 +1967,7 @@ export class WinterTreeScene {
     this.treeBaseSprite = this.releaseSprite(this.treeBaseSprite);
 
     const rugRx = treeWidth * 0.46;
-    const rugRy = 23;
+    const rugRy = Math.max(15, Math.min(23, treeWidth * 0.068));
     const potTopW = Math.max(48, treeWidth * 0.21);
     const potBotW = potTopW * 0.72;
     const potH = Math.max(30, treeHeight * 0.088);
@@ -2665,13 +2687,13 @@ export class WinterTreeScene {
       };
     };
 
-    // Natural multi-tone botanical fir pigments (blue-spruce interior -> warm olive-fir outer tips)
-    const darkVoid = shadeColor(pal.treeDark, -0.42, 0.28);
-    const coolSpruce = mixColor(pal.treeDark, '#17483e', 0.42);
-    const warmFir = mixColor(pal.treeMid, '#356c44', 0.36);
+    // Natural multi-tone botanical fir pigments (soft muted spruce interior -> gentle sage-fir outer tips)
+    const darkVoid = shadeColor(pal.treeDark, -0.32, 0.18);
+    const coolSpruce = mixColor(pal.treeDark, '#274d44', 0.28);
+    const warmFir = mixColor(pal.treeMid, '#486b54', 0.24);
     const sunlitTip = pal.isLight
-      ? mixColor(pal.treeLight, '#8cb86f', 0.44)
-      : mixColor(pal.treeLight, '#69a68b', 0.28);
+      ? mixColor(pal.treeLight, '#8aa382', 0.3)
+      : mixColor(pal.treeLight, '#6e9986', 0.22);
 
     const drawShootNeedles = (
       sx: number,
@@ -2746,7 +2768,7 @@ export class WinterTreeScene {
 
       // Sub-pass 4: Warm sunlit upper-edge needle highlights (on front & sunlit mid sprays)
       if (depthLayer !== 'back' && layerLit > 0.34) {
-        const hlAlpha = clamp01((layerLit - 0.24) * 0.95);
+        const hlAlpha = clamp01((layerLit - 0.28) * 0.72);
         octx.strokeStyle = mixColor(pal.treeLight, sunlitTip, layerLit, hlAlpha);
         octx.lineWidth = 0.95;
         octx.beginPath();
@@ -2901,9 +2923,9 @@ export class WinterTreeScene {
         topY + h * 0.56,
         Math.max(w * 0.52, h * 0.65),
       );
-      coreGrad.addColorStop(0, shadeColor(pal.treeDark, -0.35, 0.25));
-      coreGrad.addColorStop(0.65, shadeColor(pal.treeDark, -0.52, 0.28, 0.94));
-      coreGrad.addColorStop(1, 'rgba(6, 20, 14, 0)');
+      coreGrad.addColorStop(0, shadeColor(pal.treeDark, -0.18, 0.16));
+      coreGrad.addColorStop(0.65, shadeColor(pal.treeDark, -0.28, 0.18, 0.9));
+      coreGrad.addColorStop(1, 'rgba(18, 36, 30, 0)');
       octx.fillStyle = coreGrad;
       octx.beginPath();
       octx.ellipse(cx, topY + h * 0.62, w * 0.44, h * 0.46, 0, 0, Math.PI * 2);
@@ -2913,17 +2935,17 @@ export class WinterTreeScene {
       if (i >= 2) {
         const innerTrunkW = Math.max(4, treeWidth * 0.068 * (0.3 + t * 0.72));
         const itGrad = octx.createLinearGradient(cx - innerTrunkW / 2, 0, cx + innerTrunkW / 2, 0);
-        itGrad.addColorStop(0, '#4f3320');
-        itGrad.addColorStop(0.5, '#2b1a0f');
-        itGrad.addColorStop(1, '#160d07');
+        itGrad.addColorStop(0, '#5a3d2a');
+        itGrad.addColorStop(0.5, '#382518');
+        itGrad.addColorStop(1, '#23160d');
         octx.fillStyle = itGrad;
         octx.fillRect(cx - innerTrunkW / 2, topY + h * 0.1, innerTrunkW, h * 0.72);
       }
 
       // Layer 1: Under-tier AO drop shadow onto the tier below
       const aoGrad = octx.createRadialGradient(cx + 3, topY + h * 0.88, 6, cx + 3, topY + h * 0.88, w * 0.5);
-      aoGrad.addColorStop(0, `rgba(4, 16, 11, ${pal.isLight ? 0.42 : 0.6})`);
-      aoGrad.addColorStop(1, 'rgba(4, 16, 11, 0)');
+      aoGrad.addColorStop(0, `rgba(12, 26, 20, ${pal.isLight ? 0.33 : 0.48})`);
+      aoGrad.addColorStop(1, 'rgba(12, 26, 20, 0)');
       octx.fillStyle = aoGrad;
       octx.beginPath();
       octx.ellipse(cx + 3, topY + h * 0.9, w * 0.46, h * 0.22, 0, 0, Math.PI * 2);
@@ -3517,8 +3539,8 @@ export class WinterTreeScene {
         const flicker = this.reducedMotion
           ? 0.8
           : 0.74 +
-            0.16 * Math.sin(this.time * w.speed + w.phase) +
-            0.1 * Math.sin(this.time * w.speed * 2.37 + w.phase * 1.7);
+          0.16 * Math.sin(this.time * w.speed + w.phase) +
+          0.1 * Math.sin(this.time * w.speed * 2.37 + w.phase * 1.7);
         ctx.globalAlpha = flicker * mul;
         ctx.drawImage(this.windowGlowSprite, w.x - w.r, w.y - w.r, w.r * 2, w.r * 2);
       }
@@ -3544,8 +3566,11 @@ export class WinterTreeScene {
     const introGlow = clamp01((this.introTime - 1.25) / 3.9);
     const poolIntensity = this.lightBrightness * introGlow;
     if (poolIntensity > 0.02 && this.groundGlowSprite) {
+      const { treeWidth } = this.treeMetrics();
+      const glowW = Math.min(420, treeWidth * 1.18);
+      const glowH = glowW * 0.22;
       ctx.globalAlpha = poolIntensity;
-      ctx.drawImage(this.groundGlowSprite, cx - 210, baseY - 34, 420, 92);
+      ctx.drawImage(this.groundGlowSprite, cx - glowW * 0.5, baseY - glowH * 0.36, glowW, glowH);
       ctx.globalAlpha = 1;
     }
   }
@@ -3610,7 +3635,7 @@ export class WinterTreeScene {
       ctx.stroke();
 
       // Fine golden cord
-      ctx.strokeStyle = '#b07c28';
+      ctx.strokeStyle = '#a87e3b';
       ctx.lineWidth = 1.15;
       ctx.beginPath();
       ctx.moveTo(p0x, p0y);
@@ -3618,7 +3643,7 @@ export class WinterTreeScene {
       ctx.stroke();
 
       // Shimmering gold bead garland
-      ctx.strokeStyle = '#f5cf6e';
+      ctx.strokeStyle = '#e5c87b';
       ctx.lineWidth = 3.2;
       ctx.setLineDash([1.2, 5.8]);
       ctx.beginPath();
@@ -3633,7 +3658,7 @@ export class WinterTreeScene {
     if (this.lightBrightness > 0.04) {
       ctx.save();
       if (!pal.isLight) ctx.globalCompositeOperation = 'lighter';
-      const baseHaloAlpha = pal.isLight ? 0.42 : 0.84;
+      const baseHaloAlpha = pal.isLight ? 0.34 : 0.74;
       for (const b of this.bulbs) {
         const bottomOrder = 1 - b.index / Math.max(1, totalBulbs - 1);
         const bProg = clamp01((intro - (1.25 + bottomOrder * 1.65)) / 0.26);

@@ -106,6 +106,7 @@ html[data-theme='hearth'] {
 }
 
 @layer base {
+
   html,
   body,
   #root {
@@ -161,6 +162,7 @@ html[data-theme='hearth'] {
   0% {
     transform: rotateX(0deg);
   }
+
   100% {
     transform: rotateX(-90deg);
   }
@@ -170,6 +172,7 @@ html[data-theme='hearth'] {
   0% {
     transform: rotateX(90deg);
   }
+
   100% {
     transform: rotateX(0deg);
   }
@@ -187,6 +190,7 @@ html[data-theme='hearth'] {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 0.55;
   }
@@ -196,6 +200,7 @@ html[data-theme='hearth'] {
   from {
     opacity: 0.48;
   }
+
   to {
     opacity: 0;
   }
@@ -211,19 +216,26 @@ html[data-theme='hearth'] {
     0 -0.75px 0 rgba(255, 250, 232, 0.92);
 }
 
+@media (max-width: 899px) {
+  .gold-foil-extrude {
+    text-shadow:
+      0 1px 0 #4f2f07,
+      0 2px 5px rgba(45, 28, 8, 0.22),
+      0 -0.5px 0 rgba(255, 250, 232, 0.88);
+  }
+}
+
 .gold-foil-face {
-  background-image: linear-gradient(
-    166deg,
-    #6f430b 0%,
-    #b67919 18%,
-    #f6dc87 33%,
-    #fff4c2 39%,
-    #b26f13 53%,
-    #e5b142 69%,
-    #f7df90 77%,
-    #8d540d 90%,
-    #583206 100%
-  );
+  background-image: linear-gradient(166deg,
+      #6f430b 0%,
+      #b67919 18%,
+      #f6dc87 33%,
+      #fff4c2 39%,
+      #b26f13 53%,
+      #e5b142 69%,
+      #f7df90 77%,
+      #8d540d 90%,
+      #583206 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -241,10 +253,12 @@ html[data-theme='hearth'] {
 
 /* 4. Sound-On Mini Equalizer Bars (GPU scaleY only) */
 @keyframes eq-bar-dance {
+
   0%,
   100% {
     transform: scaleY(0.32);
   }
+
   50% {
     transform: scaleY(1);
   }
@@ -267,10 +281,12 @@ html[data-theme='hearth'] {
 
 /* 5. Gentle Edison Bulb Warm Pulse & Brass Star Float (Compositor-only) */
 @keyframes bulb-warm-pulse {
+
   0%,
   100% {
     opacity: 0.76;
   }
+
   50% {
     opacity: 1;
   }
@@ -285,10 +301,12 @@ html[data-theme='hearth'] {
 }
 
 @keyframes brass-star-float {
+
   0%,
   100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(0, -5px, 0) rotate(10deg);
   }
@@ -303,6 +321,7 @@ html[data-theme='hearth'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .split-flap-top-anim,
   .split-flap-bottom-anim,
   .split-flap-top-shade,
@@ -316,6 +335,7 @@ html[data-theme='hearth'] {
   .brass-float-b {
     animation: none !important;
   }
+
   .enamel-shimmer {
     display: none;
   }

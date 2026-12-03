@@ -40,7 +40,7 @@ const FestiveBunting = memo(function FestiveBunting() {
       aria-hidden="true"
       viewBox="0 0 1440 132"
       preserveAspectRatio="xMidYMin slice"
-      className="pointer-events-none fixed top-0 left-0 right-0 z-10 h-[62px] sm:h-[96px] min-[900px]:h-[114px] w-full"
+      className="pointer-events-none fixed top-0 left-0 right-0 z-10 h-[54px] sm:h-[82px] min-[900px]:h-[114px] w-full"
     >
       <defs>
         <pattern id="felt-weave" width="6" height="6" patternUnits="userSpaceOnUse">
@@ -285,12 +285,18 @@ export function NewYearView() {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={SPRING_GENTLE}
-      className="relative flex min-h-[100dvh] w-full flex-col justify-end items-center text-center min-[900px]:justify-center min-[900px]:items-start min-[900px]:text-left pt-[4.25rem] px-3 pb-[max(2.65rem,calc(env(safe-area-inset-bottom)+2.15rem))] sm:px-5 min-[900px]:pt-[5.5rem] min-[900px]:pb-[2.5rem] min-[900px]:px-[clamp(1.75rem,6vw,5rem)]"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-end items-center text-center min-[900px]:justify-center min-[900px]:items-start min-[900px]:text-left pt-[3.75rem] px-3 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)+0.5rem))] sm:px-5 min-[900px]:pt-[5.5rem] min-[900px]:pb-[2.5rem] min-[900px]:px-[clamp(1.75rem,6vw,5rem)]"
     >
       <FestiveBunting />
 
-      {/* Editorial Stationery Showcase */}
-      <div className="pointer-events-auto relative w-full max-w-[420px] sm:max-w-[460px] min-[900px]:max-w-[min(540px,46vw)] xl:max-w-[590px] rounded-[24px] sm:rounded-[28px] border border-[#d6c4a8] bg-gradient-to-b from-[#fffdf9] via-[#faf4e8] to-[#f3ead9] px-3.5 py-3.5 sm:px-5 sm:py-5 shadow-[0_4px_0_#d5c2a4,0_16px_36px_rgba(29,43,36,0.16),inset_0_1px_0_#ffffff] min-[900px]:rounded-none min-[900px]:bg-none min-[900px]:bg-transparent min-[900px]:border-0 min-[900px]:p-0 min-[900px]:shadow-none">
+      {/* Editorial Stationery Showcase (Unified Pocket Dock on Mobile, Unboxed Editorial Column on Desktop) */}
+      <div className="pointer-events-auto relative w-full max-w-[410px] sm:max-w-[448px] min-[900px]:max-w-[min(540px,46vw)] xl:max-w-[590px] grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 text-left rounded-[20px] sm:rounded-[24px] border border-[#d1bd9f] bg-gradient-to-b from-[#fffdf9] via-[#faf4e8] to-[#f1e7d5] px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-[0_3.5px_0_#cbb799,0_14px_30px_rgba(29,43,36,0.16),inset_0_1px_0_#ffffff] min-[900px]:flex min-[900px]:flex-col min-[900px]:items-start min-[900px]:rounded-none min-[900px]:bg-none min-[900px]:bg-transparent min-[900px]:border-0 min-[900px]:p-0 min-[900px]:shadow-none">
+        {/* 4 Slotted Brass Corner Screws on Unified Mobile Dock */}
+        <span aria-hidden="true" className="min-[900px]:hidden pointer-events-none absolute top-1.5 left-1.5 h-[6px] w-[6px] rounded-full border border-[#8a6523]/70 bg-[radial-gradient(circle_at_32%_28%,#fff3c7_0%,#dbb054_50%,#87601c_100%)] shadow-[0_1px_0_rgba(255,255,255,0.8)]" />
+        <span aria-hidden="true" className="min-[900px]:hidden pointer-events-none absolute top-1.5 right-1.5 h-[6px] w-[6px] rounded-full border border-[#8a6523]/70 bg-[radial-gradient(circle_at_32%_28%,#fff3c7_0%,#dbb054_50%,#87601c_100%)] shadow-[0_1px_0_rgba(255,255,255,0.8)]" />
+        <span aria-hidden="true" className="min-[900px]:hidden pointer-events-none absolute bottom-1.5 left-1.5 h-[6px] w-[6px] rounded-full border border-[#8a6523]/70 bg-[radial-gradient(circle_at_32%_28%,#fff3c7_0%,#dbb054_50%,#87601c_100%)] shadow-[0_1px_0_rgba(255,255,255,0.8)]" />
+        <span aria-hidden="true" className="min-[900px]:hidden pointer-events-none absolute bottom-1.5 right-1.5 h-[6px] w-[6px] rounded-full border border-[#8a6523]/70 bg-[radial-gradient(circle_at_32%_28%,#fff3c7_0%,#dbb054_50%,#87601c_100%)] shadow-[0_1px_0_rgba(255,255,255,0.8)]" />
+
         {/* Compositor-only Floating Die-Cast Brass Sparkles */}
         <div
           aria-hidden="true"
@@ -309,41 +315,41 @@ export function NewYearView() {
         {/* Letterpress Heading + Dual-Layer Burnished 24K Gold-Foil Year */}
         <h1
           id="ny-main-heading"
-          className="m-0 font-display font-bold tracking-[-0.025em] leading-[0.96]"
+          className="col-start-1 row-start-1 min-[900px]:order-1 m-0 flex flex-wrap items-baseline gap-x-1.5 font-display font-bold tracking-[-0.025em] leading-[1.02] min-[900px]:block min-[900px]:leading-[0.96]"
         >
-          <span className="block text-[clamp(1.5rem,6.5vw,2.4rem)] min-[900px]:text-[clamp(2.85rem,5vw,4.9rem)] text-title [text-shadow:0_1px_0_rgba(255,253,248,0.92),0_4px_12px_rgba(24,54,42,0.12)]">
+          <span className="text-[clamp(0.95rem,4.2vw,1.28rem)] min-[900px]:block min-[900px]:text-[clamp(2.85rem,5vw,4.9rem)] text-title [text-shadow:0_1px_0_rgba(255,253,248,0.92),0_3px_8px_rgba(24,54,42,0.1)]">
             Happy New Year
           </span>
-          <span className="mt-0.5 sm:mt-1 inline-flex items-center gap-2 sm:gap-3 leading-none">
-            <span className="relative inline-block tabular-digits text-[clamp(2.25rem,9.5vw,3.35rem)] min-[900px]:text-[clamp(4.2rem,7.5vw,6.85rem)]">
+          <span className="inline-flex items-center gap-1 sm:gap-1.5 min-[900px]:mt-1 min-[900px]:gap-3 leading-none">
+            <span className="relative inline-block tabular-digits text-[clamp(1.22rem,5.4vw,1.62rem)] min-[900px]:text-[clamp(4.2rem,7.5vw,6.85rem)]">
               <span aria-hidden="true" className="gold-foil-extrude absolute inset-0 select-none">
                 {info.year}
               </span>
               <span className="gold-foil-face relative block">{info.year}</span>
             </span>
             <span aria-hidden="true" className="brass-float-a inline-flex">
-              <BrassStarburst className="h-5 w-5 sm:h-7 sm:w-7 min-[900px]:h-10 min-[900px]:w-10 shrink-0" />
+              <BrassStarburst className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5 min-[900px]:h-10 min-[900px]:w-10 shrink-0" />
             </span>
           </span>
         </h1>
 
         {/* Warm Festive Wish Subtitle */}
-        <p className="mt-1.5 sm:mt-2.5 mb-0 text-[0.78rem] sm:text-[0.92rem] min-[900px]:text-[1.04rem] font-medium leading-[1.45] sm:leading-[1.6] text-muted max-w-[38ch] mx-auto min-[900px]:mx-0 [text-shadow:0_1px_0_rgba(255,253,248,0.75)]">
+        <p className="col-span-2 row-start-2 min-[900px]:order-2 mt-1 sm:mt-1.5 min-[900px]:mt-2.5 mb-0 text-[0.7rem] sm:text-[0.8rem] min-[900px]:text-[1.04rem] font-medium leading-[1.35] min-[900px]:leading-[1.6] text-muted max-w-none min-[900px]:max-w-[38ch] [text-shadow:0_1px_0_rgba(255,253,248,0.75)]">
           {isNewYearsDay
             ? `สวัสดีปีใหม่ ${info.year}! ขอให้ทุกวันเต็มไปด้วยความสุขและแสงสว่าง`
             : 'ขอให้ปีใหม่นี้เต็มไปด้วยความอบอุ่น รอยยิ้ม และเรื่องราวดี ๆ ในทุกวัน'}
         </p>
 
-        {/* Embossed Brass & Enamel Filigree Divider */}
+        {/* Embossed Brass & Enamel Filigree Divider (Desktop only) */}
         <div
           aria-hidden="true"
-          className="my-2.5 sm:my-4 min-[900px]:my-5 flex items-center justify-center min-[900px]:justify-start gap-2 sm:gap-2.5"
+          className="hidden min-[900px]:flex min-[900px]:order-3 min-[900px]:my-5 items-center justify-start gap-2.5"
         >
-          <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ff987e_0%,#c93a22_65%,#7a1c0d_100%)] shadow-[0_1px_2px_rgba(68,20,10,0.3)]" />
-          <span className="h-[2px] w-10 sm:w-14 rounded-full bg-gradient-to-r from-[#b87a24]/80 via-[#edd080] to-[#c99538]/80 shadow-[0_1px_0_rgba(255,255,255,0.85)]" />
-          <BrassStarburst className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          <span className="h-[2px] w-10 sm:w-14 rounded-full bg-gradient-to-r from-[#c99538]/80 via-[#edd080] to-[#1f6e52]/75 shadow-[0_1px_0_rgba(255,255,255,0.85)]" />
-          <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#6cc49e_0%,#1f6e52_65%,#0f3d2c_100%)] shadow-[0_1px_2px_rgba(15,48,36,0.3)]" />
+          <span className="h-2 w-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ff987e_0%,#c93a22_65%,#7a1c0d_100%)] shadow-[0_1px_2px_rgba(68,20,10,0.3)]" />
+          <span className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#b87a24]/80 via-[#edd080] to-[#c99538]/80 shadow-[0_1px_0_rgba(255,255,255,0.85)]" />
+          <BrassStarburst className="h-4 w-4" />
+          <span className="h-[2px] w-14 rounded-full bg-gradient-to-r from-[#c99538]/80 via-[#edd080] to-[#1f6e52]/75 shadow-[0_1px_0_rgba(255,255,255,0.85)]" />
+          <span className="h-2 w-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#6cc49e_0%,#1f6e52_65%,#0f3d2c_100%)] shadow-[0_1px_2px_rgba(15,48,36,0.3)]" />
         </div>
 
         {/* Mechanical Split-Flap Countdown (automatically removed on Jan 1) */}
@@ -355,7 +361,7 @@ export function NewYearView() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={SPRING_GENTLE}
-              className="mb-3 sm:mb-4 min-[900px]:mb-5"
+              className="col-span-2 row-start-3 min-[900px]:order-4 mt-2 sm:mt-2.5 mb-0 min-[900px]:mt-0 min-[900px]:mb-5 w-full min-[900px]:w-auto"
             >
               <CountdownPanel info={info} />
             </motion.div>
@@ -364,19 +370,19 @@ export function NewYearView() {
 
         {/* Embossed Champagne-Brass Celebration Plaque shown all day on Jan 1 */}
         {isNewYearsDay && (
-          <div className="mb-3.5 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-[#c5943c]/65 bg-gradient-to-b from-[#fff8e2] via-[#f9e7b8] to-[#eed18a] px-4 py-1.5 sm:px-4.5 sm:py-2 text-[0.82rem] sm:text-[0.86rem] font-bold text-[#5e2310] shadow-[0_3px_0_#b98a35,0_10px_20px_rgba(128,84,18,0.18),inset_0_1px_0_rgba(255,255,255,0.88)] [text-shadow:0_1px_0_rgba(255,250,232,0.7)]">
+          <div className="col-span-2 row-start-3 min-[900px]:order-5 mt-2 mb-0 min-[900px]:mt-0 min-[900px]:mb-5 justify-self-start inline-flex items-center gap-2 rounded-full border border-[#c5943c]/65 bg-gradient-to-b from-[#fff8e2] via-[#f9e7b8] to-[#eed18a] px-3.5 py-1.5 min-[900px]:px-4.5 min-[900px]:py-2 text-[0.78rem] min-[900px]:text-[0.86rem] font-bold text-[#5e2310] shadow-[0_2.5px_0_#b98a35,0_8px_16px_rgba(128,84,18,0.16),inset_0_1px_0_rgba(255,255,255,0.88)] [text-shadow:0_1px_0_rgba(255,250,232,0.7)]">
             <span aria-hidden="true">🥂</span>
             <span>สุขสันต์วันขึ้นปีใหม่ {info.year}</span>
           </div>
         )}
 
         {/* Physical 3D Crimson-Cinnabar Lacquer Push Button */}
-        <div className="flex items-center justify-center min-[900px]:justify-start pb-0.5 sm:pb-1">
+        <div className="col-start-2 row-start-1 justify-self-end min-[900px]:order-6 flex items-center pb-0.5 min-[900px]:pb-1">
           <button
             type="button"
             id="btn-fireworks"
             onClick={() => sceneRef.current?.launchCelebrationBurst()}
-            className="group relative inline-flex min-h-[42px] sm:min-h-[48px] items-center justify-center gap-2 sm:gap-2.5 overflow-hidden rounded-full border border-[#8a2111] ring-1 ring-[#f0c76e]/45 bg-[linear-gradient(180deg,#ef6d4c_0%,#d8472b_46%,#bf3319_56%,#a62712_100%)] px-6 sm:px-8 py-2 sm:py-2.5 text-[0.88rem] sm:text-[0.95rem] font-bold text-white [text-shadow:0_-1px_0_rgba(98,18,6,0.6)] shadow-[0_5px_0_#761b0c,0_10px_22px_rgba(118,27,12,0.34),0_2px_4px_rgba(45,14,6,0.22),inset_0_1px_1px_rgba(255,232,216,0.62),inset_0_-2px_4px_rgba(92,16,5,0.42)] transition-[transform,box-shadow] duration-100 ease-out hover:-translate-y-[1px] hover:shadow-[0_6px_0_#761b0c,0_14px_26px_rgba(118,27,12,0.38),0_3px_6px_rgba(45,14,6,0.24),inset_0_1px_1px_rgba(255,238,224,0.72),inset_0_-2px_4px_rgba(92,16,5,0.42)] active:translate-y-[4px] active:shadow-[0_1px_0_#761b0c,0_3px_8px_rgba(118,27,12,0.28),inset_0_2px_5px_rgba(74,14,4,0.48)] cursor-pointer select-none"
+            className="group relative inline-flex min-h-[36px] sm:min-h-[40px] min-[900px]:min-h-[48px] items-center justify-center gap-1.5 min-[900px]:gap-2.5 overflow-hidden rounded-full border border-[#8a2111] ring-1 ring-[#f0c76e]/45 bg-[linear-gradient(180deg,#ef6d4c_0%,#d8472b_46%,#bf3319_56%,#a62712_100%)] px-3.5 sm:px-4.5 min-[900px]:px-8 py-1.5 min-[900px]:py-2.5 text-[0.78rem] sm:text-[0.84rem] min-[900px]:text-[0.95rem] font-bold text-white whitespace-nowrap [text-shadow:0_-1px_0_rgba(98,18,6,0.6)] shadow-[0_3.5px_0_#761b0c,0_6px_14px_rgba(118,27,12,0.3),inset_0_1px_1px_rgba(255,232,216,0.62),inset_0_-2px_3px_rgba(92,16,5,0.42)] min-[900px]:shadow-[0_5px_0_#761b0c,0_10px_22px_rgba(118,27,12,0.34),0_2px_4px_rgba(45,14,6,0.22),inset_0_1px_1px_rgba(255,232,216,0.62),inset_0_-2px_4px_rgba(92,16,5,0.42)] transition-[transform,box-shadow] duration-100 ease-out hover:-translate-y-[1px] hover:shadow-[0_6px_0_#761b0c,0_14px_26px_rgba(118,27,12,0.38),0_3px_6px_rgba(45,14,6,0.24),inset_0_1px_1px_rgba(255,238,224,0.72),inset_0_-2px_4px_rgba(92,16,5,0.42)] active:translate-y-[3px] min-[900px]:active:translate-y-[4px] active:shadow-[0_1px_0_#761b0c,0_3px_8px_rgba(118,27,12,0.28),inset_0_2px_5px_rgba(74,14,4,0.48)] cursor-pointer select-none"
           >
             <span
               aria-hidden="true"
