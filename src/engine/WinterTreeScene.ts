@@ -1269,10 +1269,10 @@ export class WinterTreeScene {
       drawMiniPine(this.width * 0.835, groundY + 11, 36, 'mid');
       drawMiniPine(this.width * 0.945, groundY + 8, 48, 'mid');
     } else {
-      drawCottage(this.width * 0.17, groundY + 16, 0.72, '#ead8c0', '#c9543a', 0);
-      drawCottage(this.width * 0.83, groundY + 12, 0.68, '#dac7af', '#245c45', 1);
-      drawMiniPine(this.width * 0.06, groundY + 18, 36, 'mid');
-      drawMiniPine(this.width * 0.93, groundY + 14, 36, 'mid');
+      drawCottage(this.width * 0.14, groundY + 16, 0.68, '#ead8c0', '#c9543a', 0);
+      drawCottage(this.width * 0.86, groundY + 12, 0.64, '#dac7af', '#245c45', 1);
+      drawMiniPine(this.width * 0.05, groundY + 18, 32, 'mid');
+      drawMiniPine(this.width * 0.94, groundY + 14, 32, 'mid');
     }
 
     // Populate zero-GC chimney smoke puff pool from recorded chimneys
@@ -1386,10 +1386,10 @@ export class WinterTreeScene {
   private treeMetrics(): TreeMetrics {
     const mobile = this.width < 900;
     const baseY = mobile
-      ? Math.max(this.height * 0.44, Math.min(this.height * 0.56, this.height - 310))
+      ? Math.max(this.height * 0.39, Math.min(this.height * 0.55, this.height - 365))
       : this.height * 0.84;
     const treeHeight = mobile
-      ? Math.max(185, Math.min(baseY - 82, this.width * 0.76))
+      ? Math.max(155, Math.min(baseY - 96, this.width * 0.75, 340))
       : Math.min(this.height * 0.7, 595);
     const treeWidth = treeHeight * 0.68;
     return {
