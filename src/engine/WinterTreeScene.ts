@@ -981,8 +981,8 @@ export class WinterTreeScene {
           pg.addColorStop(0, pal.isLight ? '#8eb1c2' : '#2e4566');
           pg.addColorStop(1, pal.isLight ? '#6c8fa3' : '#1b2b45');
         } else {
-          pg.addColorStop(0, pal.isLight ? '#4f796c' : '#255248');
-          pg.addColorStop(1, pal.isLight ? '#2c5247' : '#102a26');
+          pg.addColorStop(0, pal.isLight ? '#6b9184' : '#255248');
+          pg.addColorStop(1, pal.isLight ? '#486d61' : '#102a26');
         }
         bctx.fillStyle = pg;
         bctx.beginPath();
@@ -2688,12 +2688,12 @@ export class WinterTreeScene {
     };
 
     // Natural multi-tone botanical fir pigments (soft muted spruce interior -> gentle sage-fir outer tips)
-    const darkVoid = shadeColor(pal.treeDark, -0.32, 0.18);
-    const coolSpruce = mixColor(pal.treeDark, '#274d44', 0.28);
-    const warmFir = mixColor(pal.treeMid, '#486b54', 0.24);
+    const darkVoid = shadeColor(pal.treeDark, -0.18, 0.14);
+    const coolSpruce = mixColor(pal.treeDark, '#3b6258', 0.3);
+    const warmFir = mixColor(pal.treeMid, '#5e826d', 0.28);
     const sunlitTip = pal.isLight
-      ? mixColor(pal.treeLight, '#8aa382', 0.3)
-      : mixColor(pal.treeLight, '#6e9986', 0.22);
+      ? mixColor(pal.treeLight, '#9eb59c', 0.34)
+      : mixColor(pal.treeLight, '#7ba392', 0.25);
 
     const drawShootNeedles = (
       sx: number,
@@ -2923,9 +2923,9 @@ export class WinterTreeScene {
         topY + h * 0.56,
         Math.max(w * 0.52, h * 0.65),
       );
-      coreGrad.addColorStop(0, shadeColor(pal.treeDark, -0.18, 0.16));
-      coreGrad.addColorStop(0.65, shadeColor(pal.treeDark, -0.28, 0.18, 0.9));
-      coreGrad.addColorStop(1, 'rgba(18, 36, 30, 0)');
+      coreGrad.addColorStop(0, shadeColor(pal.treeDark, -0.1, 0.12));
+      coreGrad.addColorStop(0.65, shadeColor(pal.treeDark, -0.18, 0.14, 0.88));
+      coreGrad.addColorStop(1, 'rgba(42, 68, 58, 0)');
       octx.fillStyle = coreGrad;
       octx.beginPath();
       octx.ellipse(cx, topY + h * 0.62, w * 0.44, h * 0.46, 0, 0, Math.PI * 2);
@@ -2944,8 +2944,8 @@ export class WinterTreeScene {
 
       // Layer 1: Under-tier AO drop shadow onto the tier below
       const aoGrad = octx.createRadialGradient(cx + 3, topY + h * 0.88, 6, cx + 3, topY + h * 0.88, w * 0.5);
-      aoGrad.addColorStop(0, `rgba(12, 26, 20, ${pal.isLight ? 0.33 : 0.48})`);
-      aoGrad.addColorStop(1, 'rgba(12, 26, 20, 0)');
+      aoGrad.addColorStop(0, `rgba(26, 48, 40, ${pal.isLight ? 0.24 : 0.42})`);
+      aoGrad.addColorStop(1, 'rgba(26, 48, 40, 0)');
       octx.fillStyle = aoGrad;
       octx.beginPath();
       octx.ellipse(cx + 3, topY + h * 0.9, w * 0.46, h * 0.22, 0, 0, Math.PI * 2);
@@ -3626,7 +3626,7 @@ export class WinterTreeScene {
       const endY = q0y + (q1y - q0y) * segP;
 
       // Cast shadow on pine needles
-      ctx.strokeStyle = 'rgba(10, 26, 18, 0.34)';
+      ctx.strokeStyle = 'rgba(24, 46, 38, 0.26)';
       ctx.lineWidth = 2.8;
       ctx.setLineDash([]);
       ctx.beginPath();
