@@ -2687,13 +2687,13 @@ export class WinterTreeScene {
       };
     };
 
-    // Natural multi-tone botanical fir pigments (soft muted spruce interior -> gentle sage-fir outer tips)
-    const darkVoid = shadeColor(pal.treeDark, -0.18, 0.14);
-    const coolSpruce = mixColor(pal.treeDark, '#3b6258', 0.3);
-    const warmFir = mixColor(pal.treeMid, '#5e826d', 0.28);
+    // Natural multi-tone botanical fir pigments (softened classic conifer green, zero muddy/dark crush)
+    const darkVoid = shadeColor(pal.treeDark, -0.08, 0.04);
+    const coolSpruce = mixColor(pal.treeDark, pal.treeMid, 0.22);
+    const warmFir = pal.treeMid;
     const sunlitTip = pal.isLight
-      ? mixColor(pal.treeLight, '#9eb59c', 0.34)
-      : mixColor(pal.treeLight, '#7ba392', 0.25);
+      ? mixColor(pal.treeLight, '#9ec4a3', 0.25)
+      : mixColor(pal.treeLight, '#76ab90', 0.2);
 
     const drawShootNeedles = (
       sx: number,
@@ -2708,9 +2708,10 @@ export class WinterTreeScene {
       const ex = sx + Math.cos(ang) * shootLen;
       const ey = sy + Math.sin(ang) * shootLen;
 
-      // Sub-pass 1: Deep underside shadow needles
-      octx.strokeStyle = depthLayer === 'back' ? darkVoid : coolSpruce;
-      octx.lineWidth = depthLayer === 'front' ? 1.5 : 1.7;
+      // Sub-pass 1: Soft shadowed underside needles (kept lighter & cleaner than main spray so no dark edge halo)
+      octx.strokeStyle =
+        depthLayer === 'back' ? mixColor(darkVoid, coolSpruce, 0.45) : coolSpruce;
+      octx.lineWidth = depthLayer === 'front' ? 1.25 : 1.38;
       octx.beginPath();
       for (let s = 0; s <= steps; s++) {
         const u = s / steps;
@@ -2740,10 +2741,10 @@ export class WinterTreeScene {
       // Sub-pass 3: Main lush mid-fir needles (with slight organic hue variance per spray)
       const sprayColor =
         depthLayer === 'back'
-          ? mixColor(darkVoid, coolSpruce, 0.45 + layerLit * 0.25)
-          : mixColor(coolSpruce, warmFir, 0.28 + layerLit * 0.62);
+          ? mixColor(coolSpruce, warmFir, 0.25 + layerLit * 0.25)
+          : mixColor(coolSpruce, warmFir, 0.38 + layerLit * 0.62);
       octx.strokeStyle = sprayColor;
-      octx.lineWidth = depthLayer === 'front' ? 1.25 : 1.35;
+      octx.lineWidth = depthLayer === 'front' ? 1.42 : 1.45;
       octx.beginPath();
       for (let s = 1; s <= steps; s++) {
         const u = s / steps;
@@ -2768,7 +2769,7 @@ export class WinterTreeScene {
 
       // Sub-pass 4: Warm sunlit upper-edge needle highlights (on front & sunlit mid sprays)
       if (depthLayer !== 'back' && layerLit > 0.34) {
-        const hlAlpha = clamp01((layerLit - 0.28) * 0.72);
+        const hlAlpha = clamp01((layerLit - 0.3) * 0.58);
         octx.strokeStyle = mixColor(pal.treeLight, sunlitTip, layerLit, hlAlpha);
         octx.lineWidth = 0.95;
         octx.beginPath();
@@ -2914,21 +2915,21 @@ export class WinterTreeScene {
       const cx = cw / 2;
       const topY = pad * 0.42;
 
-      // Layer 0: Deep organic interior foliage shadow core (prevents see-through gaps, never a stiff triangle!)
+      // Layer 0: Subtle inner foliage fill right around central stem (never a dark background blob behind branches)
       const coreGrad = octx.createRadialGradient(
-        cx - w * 0.12,
-        topY + h * 0.42,
-        w * 0.05,
+        cx - w * 0.08,
+        topY + h * 0.46,
+        w * 0.04,
         cx,
         topY + h * 0.56,
-        Math.max(w * 0.52, h * 0.65),
+        Math.max(w * 0.28, h * 0.34),
       );
-      coreGrad.addColorStop(0, shadeColor(pal.treeDark, -0.1, 0.12));
-      coreGrad.addColorStop(0.65, shadeColor(pal.treeDark, -0.18, 0.14, 0.88));
-      coreGrad.addColorStop(1, 'rgba(42, 68, 58, 0)');
+      coreGrad.addColorStop(0, mixColor(pal.treeDark, pal.treeMid, 0.35, 0.72));
+      coreGrad.addColorStop(0.65, mixColor(pal.treeDark, pal.treeMid, 0.25, 0.38));
+      coreGrad.addColorStop(1, mixColor(pal.treeDark, pal.treeMid, 0.25, 0));
       octx.fillStyle = coreGrad;
       octx.beginPath();
-      octx.ellipse(cx, topY + h * 0.62, w * 0.44, h * 0.46, 0, 0, Math.PI * 2);
+      octx.ellipse(cx, topY + h * 0.58, w * 0.25, h * 0.28, 0, 0, Math.PI * 2);
       octx.fill();
 
       // Subtle inner dark woody trunk peek in center crevices (tiers 2..10)
@@ -2943,9 +2944,9 @@ export class WinterTreeScene {
       }
 
       // Layer 1: Under-tier AO drop shadow onto the tier below
-      const aoGrad = octx.createRadialGradient(cx + 3, topY + h * 0.88, 6, cx + 3, topY + h * 0.88, w * 0.5);
-      aoGrad.addColorStop(0, `rgba(26, 48, 40, ${pal.isLight ? 0.24 : 0.42})`);
-      aoGrad.addColorStop(1, 'rgba(26, 48, 40, 0)');
+      const aoGrad = octx.createRadialGradient(cx + 3, topY + h * 0.88, 6, cx + 3, topY + h * 0.88, w * 0.42);
+      aoGrad.addColorStop(0, `rgba(28, 54, 40, ${pal.isLight ? 0.14 : 0.34})`);
+      aoGrad.addColorStop(1, 'rgba(28, 54, 40, 0)');
       octx.fillStyle = aoGrad;
       octx.beginPath();
       octx.ellipse(cx + 3, topY + h * 0.9, w * 0.46, h * 0.22, 0, 0, Math.PI * 2);

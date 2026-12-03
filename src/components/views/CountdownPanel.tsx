@@ -48,10 +48,10 @@ const SplitFlapUnit = memo(function SplitFlapUnit({
   }
 
   const digitClass =
-    'tabular-digits font-sans min-[900px]:font-display text-[1.45rem] sm:text-[1.78rem] min-[900px]:text-[2.25rem] font-bold leading-none tracking-[0.01em] min-[900px]:tracking-[-0.02em] text-[#fffaf0] [text-shadow:0_1px_2px_rgba(8,14,11,0.55)] select-none';
+    'tabular-digits font-sans dt:font-display text-[1.45rem] sm:text-[1.78rem] dt:text-[2.25rem] font-bold leading-none tracking-[0.01em] dt:tracking-[-0.02em] text-[#fffaf0] [text-shadow:0_1px_2px_rgba(8,14,11,0.55)] select-none';
 
   return (
-    <div className="flex flex-1 min-[900px]:flex-none flex-col items-center gap-1 sm:gap-1.5 min-[900px]:gap-2 min-w-0 min-[900px]:w-[78px]">
+    <div className="flex flex-1 dt:flex-none flex-col items-center gap-1 sm:gap-1.5 dt:gap-2 min-w-0 dt:w-[78px]">
       {/* Exact accessible value for screen readers & DOM selectors */}
       <span id={id} className="sr-only">
         {value}
@@ -60,7 +60,7 @@ const SplitFlapUnit = memo(function SplitFlapUnit({
       {/* Physical Solari Split-Flap Mechanical Card */}
       <div
         aria-hidden="true"
-        className="split-flap-scene relative h-[54px] sm:h-[62px] min-[900px]:h-[78px] w-full rounded-[9px] sm:rounded-[10px] min-[900px]:rounded-[11px] bg-[#16211c] shadow-[0_1.5px_0_#131c18,0_2.5px_0_#394941,0_4px_0_#101814,0_7px_11px_-3px_rgba(7,14,10,0.44)] min-[900px]:shadow-[0_2px_0_#131c18,0_3px_0_#394941,0_5px_0_#101814,0_6px_0_#2e3c35,0_10px_14px_-3px_rgba(7,14,10,0.52)]"
+        className="split-flap-scene relative h-[54px] sm:h-[62px] dt:h-[78px] w-full rounded-[9px] sm:rounded-[10px] dt:rounded-[11px] bg-[#16211c] shadow-[0_1.5px_0_#131c18,0_2.5px_0_#394941,0_4px_0_#101814,0_7px_11px_-3px_rgba(7,14,10,0.44)] dt:shadow-[0_2px_0_#131c18,0_3px_0_#394941,0_5px_0_#101814,0_6px_0_#2e3c35,0_10px_14px_-3px_rgba(7,14,10,0.52)]"
       >
         {/* Static TOP Half (reveals incoming / current value) */}
         <div className="relative h-1/2 w-full overflow-hidden rounded-t-[9px] sm:rounded-t-[11px] bg-gradient-to-b from-[#33493f] via-[#25372f] to-[#1b2923] border-x border-t border-[#4b6358]/55 shadow-[inset_0_1px_0_rgba(255,252,240,0.22)]">
@@ -114,17 +114,17 @@ const SplitFlapUnit = memo(function SplitFlapUnit({
 
         {/* Crisp Mechanical Center Split Crease + Cast Shadow */}
         <span className="pointer-events-none absolute inset-x-0 top-1/2 z-30 -translate-y-1/2">
-          <span className="block h-px min-[900px]:h-[2px] w-full bg-[#09100d]/85 min-[900px]:bg-[#09100d] min-[900px]:shadow-[0_1px_2px_rgba(0,0,0,0.55)]" />
-          <span className="block h-px w-full bg-white/[0.06] min-[900px]:bg-white/10" />
+          <span className="block h-px dt:h-[2px] w-full bg-[#09100d]/85 dt:bg-[#09100d] dt:shadow-[0_1px_2px_rgba(0,0,0,0.55)]" />
+          <span className="block h-px w-full bg-white/[0.06] dt:bg-white/10" />
         </span>
 
         {/* Metallic Left & Right Brass Hinge Pins (outer-rim on mobile so digits breathe cleanly) */}
-        <span className="pointer-events-none absolute left-0 min-[900px]:left-[2px] top-1/2 z-30 h-[8px] sm:h-[10px] min-[900px]:h-[12px] w-[2.5px] sm:w-[3px] min-[900px]:w-[4px] -translate-y-1/2 rounded-r-[2px] min-[900px]:rounded-[2px] bg-gradient-to-b from-[#7a581c] via-[#f6dd94] to-[#5e4112] shadow-[0_0_0_0.75px_rgba(9,15,12,0.75)]" />
-        <span className="pointer-events-none absolute right-0 min-[900px]:right-[2px] top-1/2 z-30 h-[8px] sm:h-[10px] min-[900px]:h-[12px] w-[2.5px] sm:w-[3px] min-[900px]:w-[4px] -translate-y-1/2 rounded-l-[2px] min-[900px]:rounded-[2px] bg-gradient-to-b from-[#7a581c] via-[#f6dd94] to-[#5e4112] shadow-[0_0_0_0.75px_rgba(9,15,12,0.75)]" />
+        <span className="pointer-events-none absolute left-0 dt:left-[2px] top-1/2 z-30 h-[8px] sm:h-[10px] dt:h-[12px] w-[2.5px] sm:w-[3px] dt:w-[4px] -translate-y-1/2 rounded-r-[2px] dt:rounded-[2px] bg-gradient-to-b from-[#7a581c] via-[#f6dd94] to-[#5e4112] shadow-[0_0_0_0.75px_rgba(9,15,12,0.75)]" />
+        <span className="pointer-events-none absolute right-0 dt:right-[2px] top-1/2 z-30 h-[8px] sm:h-[10px] dt:h-[12px] w-[2.5px] sm:w-[3px] dt:w-[4px] -translate-y-1/2 rounded-l-[2px] dt:rounded-[2px] bg-gradient-to-b from-[#7a581c] via-[#f6dd94] to-[#5e4112] shadow-[0_0_0_0.75px_rgba(9,15,12,0.75)]" />
       </div>
 
       {/* Debossed Porcelain Unit Label */}
-      <span className="text-[0.56rem] sm:text-[0.63rem] min-[900px]:text-[0.66rem] font-bold tracking-[0.12em] min-[900px]:tracking-[0.14em] leading-none uppercase text-[#4d3a24] [text-shadow:0_1px_0_rgba(255,255,255,0.88)]">
+      <span className="text-[0.56rem] sm:text-[0.63rem] dt:text-[0.66rem] font-bold tracking-[0.12em] dt:tracking-[0.14em] leading-none uppercase text-[#4d3a24] [text-shadow:0_1px_0_rgba(255,255,255,0.88)]">
         {label}
       </span>
     </div>
@@ -147,22 +147,22 @@ export function CountdownPanel({ info }: CountdownPanelProps) {
   return (
     <div
       id="countdown-panel"
-      className="relative inline-flex w-full min-[900px]:w-auto flex-col items-center min-[900px]:items-start gap-1.5 min-[900px]:gap-3 min-[900px]:rounded-[22px] min-[900px]:border min-[900px]:border-[#cdb898] min-[900px]:bg-gradient-to-b min-[900px]:from-[#fffdf9] min-[900px]:via-[#f6eee0] min-[900px]:to-[#eae0cd] min-[900px]:px-5 min-[900px]:py-4.5 min-[900px]:shadow-[0_4px_0_#cbb799,0_14px_30px_rgba(29,43,36,0.14),0_4px_10px_rgba(29,43,36,0.08),inset_0_1px_0_#ffffff]"
+      className="relative inline-flex w-full dt:w-auto flex-col items-center dt:items-start gap-1.5 dt:gap-3 dt:rounded-[22px] dt:border dt:border-[#cdb898] dt:bg-gradient-to-b dt:from-[#fffdf9] dt:via-[#f6eee0] dt:to-[#eae0cd] dt:px-5 dt:py-4.5 dt:shadow-[0_4px_0_#cbb799,0_14px_30px_rgba(29,43,36,0.14),0_4px_10px_rgba(29,43,36,0.08),inset_0_1px_0_#ffffff]"
     >
       {/* 4 Slotted Brass Corner Screws (Desktop standalone housing only; mobile dock owns outer screws) */}
-      <BrassScrew className="hidden min-[900px]:block top-2.5 left-2.5" />
-      <BrassScrew className="hidden min-[900px]:block top-2.5 right-2.5" />
-      <BrassScrew className="hidden min-[900px]:block bottom-2.5 left-2.5" />
-      <BrassScrew className="hidden min-[900px]:block bottom-2.5 right-2.5" />
+      <BrassScrew className="hidden dt:block top-2.5 left-2.5" />
+      <BrassScrew className="hidden dt:block top-2.5 right-2.5" />
+      <BrassScrew className="hidden dt:block bottom-2.5 left-2.5" />
+      <BrassScrew className="hidden dt:block bottom-2.5 right-2.5" />
 
       {/* Hairline Brass Caption on Mobile / Riveted Brushed-Brass Nameplate on Desktop */}
-      <div className="flex w-full items-center justify-center min-[900px]:justify-between gap-2 min-[900px]:px-3">
-        <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c59b4d]/60 min-[900px]:hidden" />
+      <div className="flex w-full items-center justify-center dt:justify-between gap-2 dt:px-3">
+        <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-[#c59b4d]/60 dt:hidden" />
         <span
           id="countdown-target-label"
           aria-live="polite"
           aria-atomic="true"
-          className="inline-flex max-w-full items-center gap-1.5 min-[900px]:gap-2 text-[0.58rem] sm:text-[0.63rem] min-[900px]:text-[0.68rem] font-bold tracking-[0.13em] min-[900px]:tracking-[0.17em] text-[#785116] min-[900px]:text-[#2b1d0b] uppercase whitespace-nowrap [text-shadow:0_1px_0_rgba(255,255,255,0.85)] min-[900px]:rounded-full min-[900px]:border min-[900px]:border-[#a97d31]/55 min-[900px]:bg-gradient-to-r min-[900px]:from-[#d2a756] min-[900px]:via-[#f4dc98] min-[900px]:to-[#cca04e] min-[900px]:px-3 min-[900px]:py-0.5 min-[900px]:shadow-[0_1px_2px_rgba(45,30,10,0.18),inset_0_1px_0_rgba(255,252,235,0.75)] min-[900px]:[text-shadow:0_1px_0_rgba(255,248,220,0.55)]"
+          className="inline-flex max-w-full items-center gap-1.5 dt:gap-2 text-[0.58rem] sm:text-[0.63rem] dt:text-[0.68rem] font-bold tracking-[0.13em] dt:tracking-[0.17em] text-[#785116] dt:text-[#2b1d0b] uppercase whitespace-nowrap [text-shadow:0_1px_0_rgba(255,255,255,0.85)] dt:rounded-full dt:border dt:border-[#a97d31]/55 dt:bg-gradient-to-r dt:from-[#d2a756] dt:via-[#f4dc98] dt:to-[#cca04e] dt:px-3 dt:py-0.5 dt:shadow-[0_1px_2px_rgba(45,30,10,0.18),inset_0_1px_0_rgba(255,252,235,0.75)] dt:[text-shadow:0_1px_0_rgba(255,248,220,0.55)]"
         >
           <span
             aria-hidden="true"
@@ -170,13 +170,13 @@ export function CountdownPanel({ info }: CountdownPanelProps) {
           />
           <span className="truncate">{info.label}</span>
         </span>
-        <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-[#c59b4d]/60 min-[900px]:hidden" />
+        <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-[#c59b4d]/60 dt:hidden" />
       </div>
 
       {/* Recessed Mechanical Clock Bay */}
       <div
         id="countdown-grid"
-        className="flex w-full items-start justify-center gap-1 sm:gap-2 rounded-[13px] sm:rounded-[16px] border border-[#d6c5aa] bg-gradient-to-b from-[#e4d7c1] via-[#ede2cf] to-[#f4ebdc] p-1.5 sm:p-2 min-[900px]:p-2.5 shadow-[inset_0_2px_6px_rgba(48,36,22,0.16),inset_0_-1px_0_rgba(255,255,255,0.85)]"
+        className="flex w-full items-start justify-center gap-1 sm:gap-2 rounded-[13px] sm:rounded-[16px] border border-[#d6c5aa] bg-gradient-to-b from-[#e4d7c1] via-[#ede2cf] to-[#f4ebdc] p-1.5 sm:p-2 dt:p-2.5 shadow-[inset_0_2px_6px_rgba(48,36,22,0.16),inset_0_-1px_0_rgba(255,255,255,0.85)]"
       >
         {units.map((unit, idx) => (
           <div key={unit.id} className="contents">
@@ -189,7 +189,7 @@ export function CountdownPanel({ info }: CountdownPanelProps) {
             {idx < units.length - 1 && (
               <span
                 aria-hidden="true"
-                className="flex flex-col gap-1.5 sm:gap-2 px-0 sm:px-0.5 pt-[19px] sm:pt-[22px] min-[900px]:pt-[30px] select-none"
+                className="flex flex-col gap-1.5 sm:gap-2 px-0 sm:px-0.5 pt-[19px] sm:pt-[22px] dt:pt-[30px] select-none"
               >
                 <span className="h-[4px] w-[4px] sm:h-[6px] sm:w-[6px] rounded-full bg-[radial-gradient(circle_at_32%_28%,#fff3c4_0%,#d8a238_52%,#7a5414_100%)] shadow-[0_1px_2px_rgba(28,20,10,0.42)]" />
                 <span className="h-[4px] w-[4px] sm:h-[6px] sm:w-[6px] rounded-full bg-[radial-gradient(circle_at_32%_28%,#fff3c4_0%,#d8a238_52%,#7a5414_100%)] shadow-[0_1px_2px_rgba(28,20,10,0.42)]" />
